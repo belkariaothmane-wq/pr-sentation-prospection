@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Teaser — Automatisations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#F4F2ED;
+  --card:#FFFFFF;
+  --text:#181816;
+  --muted:#8A8780;
+  --green:#1A4D35;
+  --glight:#E6F2EB;
+  --gmid:#2D7A50;
+  --orange:#D4461F;
+  --olight:#FAF0EC;
+  --blue:#1A3960;
+  --blight:#E6EFF8;
+  --yellow:#A86E08;
+  --ylight:#FDF4E0;
+}
+html,body{width:100%;overflow-x:hidden;background:#0E0E0C}
+body{font-family:'Outfit',sans-serif;color:var(--text)}
+
+/* SLIDES */
+.slide{
+  width:100%;min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:40px 24px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* SLIDE 0 — DARK OPENING */
+.s0{background:#0E0E0C}
+.s0-line{
+  font-size:22px;font-weight:700;color:rgba(255,255,255,0);
+  line-height:1.4;text-align:center;
+  transition:color .9s ease;
+  margin-bottom:8px;
+}
+.s0-line.lit{color:rgba(255,255,255,.92)}
+.s0-sub{
+  font-size:14px;color:rgba(255,255,255,0);
+  text-align:center;margin-top:20px;
+  font-weight:400;letter-spacing:.04em;
+  transition:color .8s ease .3s;
+}
+.s0-sub.lit{color:rgba(255,255,255,.35)}
+
+/* SLIDE 1 — CHAOS */
+.s1{background:var(--bg)}
+.chaos-label{
+  font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);
+  margin-bottom:28px;text-align:center;
+}
+.chaos-wrap{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}
+.notif{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border-radius:14px;
+  padding:13px 16px;
+  box-shadow:0 2px 16px rgba(0,0,0,.07);
+  opacity:0;transform:translateX(-28px);
+  transition:opacity .4s ease, transform .4s ease;
+}
+.notif.show{opacity:1;transform:translateX(0)}
+.notif.urgent{border-left:3px solid var(--orange)}
+.notif-icon{font-size:22px;flex-shrink:0}
+.notif-body{flex:1}
+.notif-title{font-size:13px;font-weight:700;margin-bottom:1px}
+.notif-detail{font-size:11.5px;color:var(--muted)}
+.notif-time{font-size:11px;color:var(--muted);flex-shrink:0}
+
+/* SLIDE 2 — MAILS */
+.s2{background:#EDEAE3}
+.slide-label{
+  font-size:10px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);
+  margin-bottom:10px;align-self:flex-start;
+  display:flex;align-items:center;gap:7px;
+}
+.slide-label span{display:inline-block;width:16px;height:1.5px;background:var(--muted)}
+.slide-title{font-size:26px;font-weight:800;line-height:1.2;margin-bottom:6px;align-self:flex-start}
+.slide-sub{font-size:13px;color:var(--muted);margin-bottom:24px;align-self:flex-start;line-height:1.5}
+
+.mail-list{width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px}
+.mail-row{
+  display:flex;align-items:center;gap:11px;
+  background:var(--card);border-radius:13px;
+  padding:12px 14px;
+  box-shadow:0 1px 8px rgba(0,0,0,.05);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .4s ease, transform .4s ease;
+  position:relative;overflow:hidden;
+}
+.mail-row.show{opacity:1;transform:translateY(0)}
+.mail-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.mail-info{flex:1;min-width:0}
+.mail-from{font-size:13px;font-weight:700;margin-bottom:1px}
+.mail-subject{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0;opacity:0;transform:scale(.7);transition:opacity .35s ease,transform .35s ease}
+.badge.pop{opacity:1;transform:scale(1)}
+.br{background:var(--olight);color:var(--orange)}
+.bb{background:var(--blight);color:var(--blue)}
+.bg{background:var(--glight);color:var(--gmid)}
+.by{background:var(--ylight);color:var(--yellow)}
+.bx{background:#F0EDE8;color:var(--muted)}
+
+/* SLIDE 3 — RELANCES */
+.s3{background:var(--bg)}
+.relance-card{
+  width:100%;max-width:340px;
+  background:var(--card);border-radius:18px;
+  overflow:hidden;box-shadow:0 3px 24px rgba(0,0,0,.09);
+  opacity:0;transform:translateY(20px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.relance-card.show{opacity:1;transform:translateY(0)}
+.rc-header{background:var(--orange);padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+.rc-tag{color:rgba(255,255,255,.65);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.rc-amount{color:white;font-size:26px;font-weight:800}
+.rc-rows{padding:15px 20px}
+.rc-row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px}
+.rc-row .k{color:var(--muted)}.rc-row .v{font-weight:700}
+.rc-row .v.urg{color:var(--orange)}
+
+.arrow-wrap{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;margin:14px 0;
+  opacity:0;transition:opacity .5s ease .3s;
+}
+.arrow-wrap.show{opacity:1}
+.arrow-line{flex:1;height:1.5px;background:#D5D2CB}
+.arrow-txt{font-size:22px;color:var(--muted)}
+
+.draft-card{
+  width:100%;max-width:340px;
+  background:var(--glight);border-radius:16px;
+  padding:16px 18px;border-left:3px solid var(--gmid);
+  opacity:0;transform:translateY(16px);
+  transition:opacity .5s ease .5s,transform .5s ease .5s;
+}
+.draft-card.show{opacity:1;transform:translateY(0)}
+.draft-tag{font-size:10px;font-weight:700;color:var(--gmid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.draft-title{font-size:14px;font-weight:700;color:var(--green);margin-bottom:8px}
+.draft-text{font-size:12.5px;color:var(--green);line-height:1.6;opacity:.8}
+
+/* SLIDE 4 — DEVIS */
+.s4{background:#EDEAE3}
+.devis-flow{width:100%;max-width:340px;display:flex;flex-direction:column;gap:0}
+.df-step{
+  display:flex;align-items:flex-start;gap:13px;
+  opacity:0;transform:translateX(-20px);
+  transition:opacity .45s ease,transform .45s ease;
+}
+.df-step.show{opacity:1;transform:translateX(0)}
+.df-left{display:flex;flex-direction:column;align-items:center}
+.df-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.df-line{width:1.5px;flex:1;min-height:18px;background:#D5D2CB;margin:4px 0}
+.df-body{padding-bottom:18px;flex:1}
+.df-label{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.df-detail{font-size:12px;color:var(--muted);line-height:1.4}
+
+.devis-result{
+  width:100%;max-width:340px;
+  background:var(--card);border-radius:16px;
+  padding:16px 18px;box-shadow:0 2px 18px rgba(0,0,0,.07);
+  margin-top:14px;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.devis-result.show{opacity:1;transform:translateY(0)}
+.dr-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.dr-title{font-size:15px;font-weight:800}
+.dr-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.dr-rows{border-top:1px solid #F0EDE8;padding-top:11px}
+.dr-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.dr-row .k{color:var(--muted)}.dr-row .v{font-weight:600}
+.dr-total{display:flex;justify-content:space-between;font-size:15px;font-weight:800;border-top:1px solid #F0EDE8;padding-top:9px;margin-top:5px}
+
+/* SLIDE 5 — RAPPELS */
+.s5{background:var(--bg)}
+.rappel-list{width:100%;max-width:340px;display:flex;flex-direction:column;gap:9px}
+.rappel-item{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border-radius:13px;
+  padding:14px 16px;box-shadow:0 1px 10px rgba(0,0,0,.06);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.rappel-item.show{opacity:1;transform:translateY(0)}
+.ri-icon{font-size:22px;flex-shrink:0}
+.ri-body{flex:1}
+.ri-label{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.ri-detail{font-size:12px;color:var(--muted)}
+.ri-badge{flex-shrink:0}
+
+/* SLIDE 6 — CENTRALISATION */
+.s6{background:#EDEAE3}
+.central-wrap{width:100%;max-width:320px;position:relative;height:240px}
+.source{
+  position:absolute;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  opacity:0;transition:opacity .5s ease,transform .5s ease;
+}
+.source.show{opacity:1}
+.source-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.source-label{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.connector{
+  position:absolute;top:50%;left:50%;
+  width:2px;background:linear-gradient(to bottom,transparent,#D5D2CB);
+  transform-origin:top center;
+  opacity:0;transition:opacity .4s ease,height .5s ease;
+}
+.connector.show{opacity:1}
+.center-hub{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:54px;height:54px;border-radius:50%;
+  background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  box-shadow:0 4px 20px rgba(26,77,53,.3);
+  opacity:0;transition:opacity .6s ease .6s,transform .6s ease .6s;
+  transform:translate(-50%,-50%) scale(.6);
+  z-index:2;
+}
+.center-hub.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* SLIDE 7 — ENDING */
+.s7{background:#0E0E0C;text-align:center}
+.ending-line{
+  font-size:24px;font-weight:800;
+  color:rgba(255,255,255,0);
+  line-height:1.3;margin-bottom:6px;
+  transition:color .8s ease;
+}
+.ending-line.lit{color:rgba(255,255,255,.92)}
+.ending-line.green{color:rgba(45,122,80,0);transition:color .8s ease .3s}
+.ending-line.green.lit{color:#4CAF82}
+.ending-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gmid);margin:24px auto 0;
+  opacity:0;transition:opacity .6s ease .8s;
+  box-shadow:0 0 0 4px rgba(45,122,80,.2);
+  animation:gp 2s infinite;
+}
+.ending-dot.show{opacity:1}
+@keyframes gp{0%,100%{box-shadow:0 0 0 4px rgba(45,122,80,.2)}50%{box-shadow:0 0 0 8px rgba(45,122,80,.08)}}
+
+/* PROGRESS DOTS */
+.progress{
+  position:fixed;right:14px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:7px;z-index:100;
+}
+.pdot{width:5px;height:5px;border-radius:50%;background:rgba(0,0,0,.15);transition:all .3s ease;cursor:pointer}
+.pdot.active{background:var(--gmid);height:14px;border-radius:3px}
+.pdot.dark{background:rgba(255,255,255,.2)}
+.pdot.dark.active{background:rgba(255,255,255,.7)}
+
+/* UTILS */
+.w100{width:100%;max-width:340px}
+.fuall{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.fuall.in{opacity:1;transform:translateY(0)}
+.fuall.d1{transition-delay:.1s}.fuall.d2{transition-delay:.2s}.fuall.d3{transition-delay:.3s}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS DOTS -->
+<div class="progress" id="progress">
+  <div class="pdot dark active" onclick="goTo(0)"></div>
+  <div class="pdot dark" onclick="goTo(1)"></div>
+  <div class="pdot" onclick="goTo(2)"></div>
+  <div class="pdot" onclick="goTo(3)"></div>
+  <div class="pdot" onclick="goTo(4)"></div>
+  <div class="pdot" onclick="goTo(5)"></div>
+  <div class="pdot" onclick="goTo(6)"></div>
+  <div class="pdot dark" onclick="goTo(7)"></div>
+</div>
+
+<!-- SLIDE 0 — OUVERTURE -->
+<div class="slide s0" id="slide-0">
+  <div class="s0-line" id="l0a">Le problème n'est plus le terrain.</div>
+  <div class="s0-line" id="l0b">C'est tout ce qu'il y a autour.</div>
+  <div class="s0-sub" id="l0s">Une démo de ce qui est possible.</div>
+</div>
+
+<!-- SLIDE 1 — CHAOS -->
+<div class="slide s1" id="slide-1">
+  <p class="chaos-label fuall">Chaque journée ressemble à ça.</p>
+  <div class="chaos-wrap">
+    <div class="notif urgent" id="n0">
+      <span class="notif-icon">📞</span>
+      <div class="notif-body"><div class="notif-title">Appel manqué</div><div class="notif-detail">Client Dupont — rappeler</div></div>
+      <span class="notif-time">8:12</span>
+    </div>
+    <div class="notif" id="n1">
+      <span class="notif-icon">✉️</span>
+      <div class="notif-body"><div class="notif-title">14 mails non lus</div><div class="notif-detail">dont 2 urgents</div></div>
+      <span class="notif-time">8:34</span>
+    </div>
+    <div class="notif urgent" id="n2">
+      <span class="notif-icon">🔴</span>
+      <div class="notif-body"><div class="notif-title">Facture impayée</div><div class="notif-detail">M. Leblanc — 32 jours</div></div>
+      <span class="notif-time">9:01</span>
+    </div>
+    <div class="notif" id="n3">
+      <span class="notif-icon">💬</span>
+      <div class="notif-body"><div class="notif-title">7 WhatsApp</div><div class="notif-detail">Clients sans réponse</div></div>
+      <span class="notif-time">9:15</span>
+    </div>
+    <div class="notif" id="n4">
+      <span class="notif-icon">📄</span>
+      <div class="notif-body"><div class="notif-title">3 devis en attente</div><div class="notif-detail">Non envoyés cette semaine</div></div>
+      <span class="notif-time">9:40</span>
+    </div>
+    <div class="notif urgent" id="n5">
+      <span class="notif-icon">📅</span>
+      <div class="notif-body"><div class="notif-title">RDV oublié</div><div class="notif-detail">Lundi 9h — Mme Fontaine</div></div>
+      <span class="notif-time">10:02</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2 — MAILS -->
+<div class="slide s2" id="slide-2">
+  <div class="w100">
+    <div class="slide-label fuall"><span></span>Automatisation 1</div>
+    <div class="slide-title fuall d1">Mails triés<br>automatiquement.</div>
+    <div class="slide-sub fuall d2">Le système classe ce qui est important.</div>
+  </div>
+  <div class="mail-list">
+    <div class="mail-row" id="m0">
+      <div class="mail-av" style="background:#FAF0EC;color:#D4461F">LB</div>
+      <div class="mail-info"><div class="mail-from">M. Leblanc</div><div class="mail-subject">Facture impayée — suite</div></div>
+      <span class="badge br" id="b0">⚠ Urgent</span>
+    </div>
+    <div class="mail-row" id="m1">
+      <div class="mail-av" style="background:#E6EFF8;color:#1A3960">MR</div>
+      <div class="mail-info"><div class="mail-from">Mme Rousseau</div><div class="mail-subject">Demande devis salle de bain</div></div>
+      <span class="badge bb" id="b1">📋 Devis</span>
+    </div>
+    <div class="mail-row" id="m2">
+      <div class="mail-av" style="background:#E6F2EB;color:#2D7A50">SC</div>
+      <div class="mail-info"><div class="mail-from">Société Carat</div><div class="mail-subject">Virement reçu — 2 400 €</div></div>
+      <span class="badge bg" id="b2">💶 Paiement</span>
+    </div>
+    <div class="mail-row" id="m3">
+      <div class="mail-av" style="background:#FDF4E0;color:#A86E08">DF</div>
+      <div class="mail-info"><div class="mail-from">Distrib. Fontaine</div><div class="mail-subject">Nouvelle offre robinetterie</div></div>
+      <span class="badge by" id="b3">📦 Fournisseur</span>
+    </div>
+    <div class="mail-row" id="m4">
+      <div class="mail-av" style="background:#F0EDE8;color:#8A8780">NL</div>
+      <div class="mail-info"><div class="mail-from">Newsletter Pro</div><div class="mail-subject">5 conseils pour artisans</div></div>
+      <span class="badge bx" id="b4">· Autre</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 — RELANCES -->
+<div class="slide s3" id="slide-3">
+  <div class="w100">
+    <div class="slide-label fuall"><span></span>Automatisation 2</div>
+    <div class="slide-title fuall d1">Relances jamais<br>oubliées.</div>
+    <div class="slide-sub fuall d2">Facture détectée → brouillon prêt.</div>
+  </div>
+  <div class="relance-card" id="rc">
+    <div class="rc-header">
+      <div><div class="rc-tag">Facture impayée</div><div class="rc-amount">1 240 €</div></div>
+      <span style="font-size:30px;opacity:.5">🧾</span>
+    </div>
+    <div class="rc-rows">
+      <div class="rc-row"><span class="k">Client</span><span class="v">M. Leblanc</span></div>
+      <div class="rc-row"><span class="k">Retard</span><span class="v urg">32 jours ⚠</span></div>
+    </div>
+  </div>
+  <div class="arrow-wrap w100" id="aw">
+    <div class="arrow-line"></div>
+    <span class="arrow-txt">↓</span>
+    <div class="arrow-line"></div>
+  </div>
+  <div class="draft-card" id="dc">
+    <div class="draft-tag">🤖 Brouillon préparé automatiquement</div>
+    <div class="draft-title">Relance M. Leblanc</div>
+    <div class="draft-text">Bonjour M. Leblanc, je me permets de vous relancer concernant la facture n°2025-031 d'un montant de 1 240 €…</div>
+  </div>
+</div>
+
+<!-- SLIDE 4 — DEVIS -->
+<div class="slide s4" id="slide-4">
+  <div class="w100">
+    <div class="slide-label fuall"><span></span>Automatisation 3</div>
+    <div class="slide-title fuall d1">Devis préparés<br>plus vite.</div>
+    <div class="slide-sub fuall d2">Une demande → un brouillon à valider.</div>
+  </div>
+  <div class="devis-flow w100">
+    <div class="df-step" id="df0">
+      <div class="df-left"><div class="df-dot" style="background:#E6EFF8">💬</div><div class="df-line"></div></div>
+      <div class="df-body"><div class="df-label">Demande reçue</div><div class="df-detail">"Remplacement chauffe-eau — urgent"</div></div>
+    </div>
+    <div class="df-step" id="df1">
+      <div class="df-left"><div class="df-dot" style="background:#FDF4E0">⚙️</div><div class="df-line"></div></div>
+      <div class="df-body"><div class="df-label">Analyse automatique</div><div class="df-detail">Type et priorité identifiés</div></div>
+    </div>
+    <div class="df-step" id="df2">
+      <div class="df-left"><div class="df-dot" style="background:var(--green)">✓</div></div>
+      <div class="df-body"><div class="df-label">Brouillon généré</div><div class="df-detail">À valider par vous</div></div>
+    </div>
+  </div>
+  <div class="devis-result" id="dr">
+    <div class="dr-head">
+      <div><div class="dr-title">Remplacement chauffe-eau</div><div class="dr-sub">Mme Rousseau</div></div>
+      <span class="badge by">À valider</span>
+    </div>
+    <div class="dr-rows">
+      <div class="dr-row"><span class="k">Main d'œuvre</span><span class="v">450 €</span></div>
+      <div class="dr-row"><span class="k">Matériel</span><span class="v">1 200 €</span></div>
+      <div class="dr-row"><span class="k">Déplacement</span><span class="v">80 €</span></div>
+      <div class="dr-total"><span>Total TTC estimé</span><span style="color:var(--green)">1 850 €</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5 — RAPPELS -->
+<div class="slide s5" id="slide-5">
+  <div class="w100">
+    <div class="slide-label fuall"><span></span>Automatisation 4</div>
+    <div class="slide-title fuall d1">Plus aucun oubli.</div>
+    <div class="slide-sub fuall d2">Les suivis sont détectés automatiquement.</div>
+  </div>
+  <div class="rappel-list">
+    <div class="rappel-item" id="r0">
+      <span class="ri-icon">🔴</span>
+      <div class="ri-body"><div class="ri-label">Devis sans réponse</div><div class="ri-detail">M. Bernard — depuis 12 jours</div></div>
+      <span class="badge br ri-badge">Relancer</span>
+    </div>
+    <div class="rappel-item" id="r1">
+      <span class="ri-icon">📞</span>
+      <div class="ri-body"><div class="ri-label">Client à rappeler</div><div class="ri-detail">Mme Fontaine — RDV à confirmer</div></div>
+      <span class="badge bb ri-badge">Aujourd'hui</span>
+    </div>
+    <div class="rappel-item" id="r2">
+      <span class="ri-icon">💬</span>
+      <div class="ri-body"><div class="ri-label">WhatsApp sans réponse</div><div class="ri-detail">Garage Auto — depuis 3 jours</div></div>
+      <span class="badge by ri-badge">En attente</span>
+    </div>
+    <div class="rappel-item" id="r3">
+      <span class="ri-icon">📄</span>
+      <div class="ri-body"><div class="ri-label">Facture à générer</div><div class="ri-detail">Chantier Dumont — terminé</div></div>
+      <span class="badge bg ri-badge">Préparer</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6 — CENTRALISATION -->
+<div class="slide s6" id="slide-6">
+  <div class="w100">
+    <div class="slide-label fuall"><span></span>Automatisation 5</div>
+    <div class="slide-title fuall d1">Tout au même<br>endroit.</div>
+    <div class="slide-sub fuall d2">WhatsApp, mails, appels, devis…<br>centralisés automatiquement.</div>
+  </div>
+  <div class="central-wrap">
+    <!-- Sources -->
+    <div class="source" id="src0" style="top:0;left:10px;transform:translateX(-20px)">
+      <div class="source-icon" style="background:#E6EFF8">✉️</div>
+      <span class="source-label">Mails</span>
+    </div>
+    <div class="source" id="src1" style="top:0;right:10px;transform:translateX(20px)">
+      <div class="source-icon" style="background:#E6F2EB">💬</div>
+      <span class="source-label">WhatsApp</span>
+    </div>
+    <div class="source" id="src2" style="bottom:0;left:10px;transform:translateX(-20px)">
+      <div class="source-icon" style="background:#FDF4E0">📞</div>
+      <span class="source-label">Appels</span>
+    </div>
+    <div class="source" id="src3" style="bottom:0;right:10px;transform:translateX(20px)">
+      <div class="source-icon" style="background:#FAF0EC">📄</div>
+      <span class="source-label">Devis</span>
+    </div>
+    <!-- Center -->
+    <div class="center-hub" id="chub">🏠</div>
+  </div>
+</div>
+
+<!-- SLIDE 7 — ENDING -->
+<div class="slide s7" id="slide-7">
+  <div class="ending-line" id="e0">Moins de temps dans l'administratif.</div>
+  <div class="ending-line green" id="e1">Plus de temps sur le terrain.</div>
+  <div class="ending-dot" id="edot"></div>
+</div>
+
+<script>
+// AUDIO CONTEXT
+const AC = window.AudioContext || window.webkitAudioContext;
+let ac = null;
+function getAC(){if(!ac && AC) ac=new AC();return ac}
+
+function playPop(freq=880,dur=0.08,vol=0.18){
+  try{
+    const a=getAC();if(!a)return;
+    const o=a.createOscillator();const g=a.createGain();
+    o.connect(g);g.connect(a.destination);
+    o.frequency.value=freq;o.type='sine';
+    g.gain.setValueAtTime(vol,a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+dur);
+    o.start();o.stop(a.currentTime+dur);
+  }catch(e){}
+}
+function playClick(){playPop(1200,0.05,0.12)}
+function playWhoosh(){
+  try{
+    const a=getAC();if(!a)return;
+    const o=a.createOscillator();const g=a.createGain();
+    o.connect(g);g.connect(a.destination);
+    o.frequency.setValueAtTime(200,a.currentTime);
+    o.frequency.exponentialRampToValueAtTime(800,a.currentTime+0.15);
+    o.type='sine';
+    g.gain.setValueAtTime(0.08,a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.2);
+    o.start();o.stop(a.currentTime+0.2);
+  }catch(e){}
+}
+function playChime(){playPop(1047,0.3,0.14);setTimeout(()=>playPop(1319,0.25,0.1),120);setTimeout(()=>playPop(1568,0.35,0.12),240)}
+function playSuccess(){playPop(523,0.1,0.1);setTimeout(()=>playPop(659,0.1,0.1),100);setTimeout(()=>playPop(784,0.2,0.12),200)}
+
+// SLIDES STATE
+const slides=document.querySelectorAll('.slide');
+const pdots=document.querySelectorAll('.pdot');
+const DARK=[0,7];
+let triggered={};
+
+function goTo(i){slides[i].scrollIntoView({behavior:'smooth'})}
+
+// UPDATE DOTS ON SCROLL
+function updateDots(idx){
+  pdots.forEach((d,i)=>{
+    d.classList.toggle('active',i===idx);
+    d.classList.toggle('dark',DARK.includes(i));
+  });
+  // progress bar bg
+  const prog=document.getElementById('progress');
+  prog.style.mixBlendMode=DARK.includes(idx)?'normal':'normal';
+}
+
+// INIT UNLOCKING AUDIO
+document.addEventListener('touchstart',()=>{try{const a=getAC();if(a.state==='suspended')a.resume()}catch(e){}},{once:true});
+
+// ANIMATIONS PER SLIDE
+function triggerSlide(idx){
+  if(triggered[idx])return;
+  triggered[idx]=true;
+
+  if(idx===0){
+    setTimeout(()=>{document.getElementById('l0a').classList.add('lit');playPop(440,0.4,0.1)},200);
+    setTimeout(()=>{document.getElementById('l0b').classList.add('lit');playPop(523,0.4,0.1)},900);
+    setTimeout(()=>{document.getElementById('l0s').classList.add('lit')},1800);
+  }
+
+  if(idx===1){
+    document.querySelectorAll('.fuall').forEach(el=>el.classList.add('in'));
+    const notifs=['n0','n1','n2','n3','n4','n5'];
+    notifs.forEach((id,i)=>{
+      setTimeout(()=>{
+        document.getElementById(id).classList.add('show');
+        if(i<2||i===5) playPop(600+i*40,0.12,0.15);
+        else playClick();
+      },i*320+300);
+    });
+  }
+
+  if(idx===2){
+    document.querySelectorAll('#slide-2 .fuall').forEach(el=>el.classList.add('in'));
+    playWhoosh();
+    const mails=['m0','m1','m2','m3','m4'];
+    const badges=['b0','b1','b2','b3','b4'];
+    mails.forEach((id,i)=>{
+      setTimeout(()=>{
+        document.getElementById(id).classList.add('show');
+        playClick();
+        setTimeout(()=>{
+          document.getElementById(badges[i]).classList.add('pop');
+          playPop(800+i*60,0.1,0.12);
+        },250);
+      },i*260+300);
+    });
+  }
+
+  if(idx===3){
+    document.querySelectorAll('#slide-3 .fuall').forEach(el=>el.classList.add('in'));
+    playWhoosh();
+    setTimeout(()=>{document.getElementById('rc').classList.add('show');playPop(440,0.2,0.1)},200);
+    setTimeout(()=>{document.getElementById('aw').classList.add('show')},700);
+    setTimeout(()=>{document.getElementById('dc').classList.add('show');playSuccess()},1000);
+  }
+
+  if(idx===4){
+    document.querySelectorAll('#slide-4 .fuall').forEach(el=>el.classList.add('in'));
+    playWhoosh();
+    ['df0','df1','df2'].forEach((id,i)=>{
+      setTimeout(()=>{
+        document.getElementById(id).classList.add('show');
+        playClick();
+      },i*400+300);
+    });
+    setTimeout(()=>{
+      document.getElementById('dr').classList.add('show');
+      playChime();
+    },1600);
+  }
+
+  if(idx===5){
+    document.querySelectorAll('#slide-5 .fuall').forEach(el=>el.classList.add('in'));
+    playWhoosh();
+    ['r0','r1','r2','r3'].forEach((id,i)=>{
+      setTimeout(()=>{
+        document.getElementById(id).classList.add('show');
+        playPop(700+i*50,0.1,0.12);
+      },i*280+300);
+    });
+  }
+
+  if(idx===6){
+    document.querySelectorAll('#slide-6 .fuall').forEach(el=>el.classList.add('in'));
+    playWhoosh();
+    ['src0','src1','src2','src3'].forEach((id,i)=>{
+      setTimeout(()=>{
+        const el=document.getElementById(id);
+        el.classList.add('show');
+        el.style.transform='translateX(0)';
+        playClick();
+      },i*200+300);
+    });
+    setTimeout(()=>{
+      document.getElementById('chub').classList.add('show');
+      playSuccess();
+    },1100);
+  }
+
+  if(idx===7){
+    setTimeout(()=>{document.getElementById('e0').classList.add('lit');playPop(440,0.5,0.08)},300);
+    setTimeout(()=>{document.getElementById('e1').classList.add('lit');playPop(523,0.5,0.08)},1000);
+    setTimeout(()=>{document.getElementById('edot').classList.add('show')},1800);
+  }
+}
+
+// INTERSECTION OBSERVER
+const slideObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting&&e.intersectionRatio>0.5){
+      const idx=Array.from(slides).indexOf(e.target);
+      updateDots(idx);
+      triggerSlide(idx);
+    }
+  });
+},{threshold:0.5});
+
+slides.forEach(s=>slideObs.observe(s));
+
+// FADE UP GENERIC
+const fuObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:0.15});
+document.querySelectorAll('.fuall').forEach(el=>fuObs.observe(el));
+</script>
+</body>
+</html>
